@@ -24,7 +24,7 @@
         
         .admin-card { background: white; border: 1px solid #f1f5f9; border-radius: 2rem; padding: 1.5rem; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05); }
         input, select, textarea { background: #f8fafc; border: 1px solid #e2e8f0; padding: 0.75rem 1rem; border-radius: 1rem; font-size: 0.875rem; outline: none; transition: all 0.3s; }
-        input:focus, textarea:focus { border-color: #0ea5e9; background: white; }
+        input:focus, select:focus, textarea:focus { border-color: #0ea5e9; background: white; }
         
         .hidden { display: none; }
         .modal-active { display: flex; animation: slideUp 0.4s ease; }
@@ -32,11 +32,11 @@
         
         .sidebar-transition { transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
 
-        /* التنسيق الجديد والمضمون للطباعة وتوليد الـ PDF في الأندرويد والمتصفحات بمقاس A4 */
+        /* التنسيق المضمون للطباعة وتوليد الـ PDF بمقاس A4 */
         @media print {
             @page { size: A4 portrait; margin: 0; }
             html, body { width: 210mm; height: 297mm; background: white !important; min-width: 100% !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
-            #home-view, #courses-view, #ai-view, #admin-view, nav, #app-sidebar, #sidebar-overlay, #sub-modal, #edit-student-modal, #pay-modal, #auth-gate-view { 
+            #home-view, #courses-view, #ai-view, #admin-view, nav, #app-nav-bar, #app-sidebar, #sidebar-overlay, #sub-modal, #edit-student-modal, #pay-modal, #auth-gate-view, #teacher-profile-view { 
                 display: none !important; 
                 visibility: hidden !important; 
             }
@@ -46,30 +46,30 @@
                 width: 100% !important;
                 max-width: 100% !important;
                 position: static !important;
-                padding: 20mm !important; /* حواف الأمان لورقة A4 */
+                padding: 20mm !important; 
                 margin: 0 !important;
                 box-sizing: border-box !important;
             }
         }
     </style>
 </head>
-<body class="max-w-md mx-auto min-h-screen bg-slate-50 shadow-2xl relative pb-24">
+<body class="max-w-md md:max-w-4xl mx-auto min-h-screen bg-slate-50 shadow-2xl relative pb-24">
 
     <!-- حاوية عرض وطباعة البطاقة الذكية والوصولات الماليّة بجودة عالية -->
     <div id="print-card-area" class="hidden p-6"></div>
 
     <!-- 🔐 شاشة تسجيل الدخول الموحدة للمنصة -->
-    <section id="auth-gate-view" class="fixed inset-0 bg-gradient-to-b from-slate-900 to-slate-800 z-[9999] max-w-md mx-auto p-6 flex flex-col justify-center items-center space-y-8">
+    <section id="auth-gate-view" class="fixed inset-0 bg-gradient-to-b from-slate-900 to-slate-800 z-[9999] max-w-md md:max-w-4xl mx-auto p-6 flex flex-col justify-center items-center space-y-8">
         <div class="text-center space-y-2">
             <div class="w-16 h-16 rounded-3xl bg-sky-600 flex items-center justify-center text-white text-2xl font-black mx-auto shadow-xl shadow-sky-500/20">ME</div>
             <h2 class="text-2xl font-black text-white tracking-tight">بوابة الدخول الذكية</h2>
             <p class="text-[11px] text-slate-400 font-bold">أدخل الكود المخصص لك لتسجيل الدخول بأمان</p>
         </div>
 
-        <div class="w-full bg-white/10 backdrop-blur-md p-6 rounded-[2.5rem] border border-white/10 shadow-2xl space-y-4">
+        <div class="w-full max-w-md bg-white/10 backdrop-blur-md p-6 rounded-[2.5rem] border border-white/10 shadow-2xl space-y-4">
             <div class="flex flex-col gap-1">
                 <label class="text-xs font-bold text-slate-300 mr-1">🔑 كود المستخدم الفردي:</label>
-                <input type="text" id="auth-code-input" placeholder="مثال: ADMIN100 أو كود الطالب" class="w-full text-center tracking-widest font-black uppercase bg-white/5 border-white/10 text-white placeholder-slate-500 py-3.5 text-base rounded-2xl focus:border-sky-500 focus:bg-white focus:text-slate-800">
+                <input type="text" id="auth-code-input" placeholder="مثال: ADMIN100 أو كود الطالب أو اسم المدرس" class="w-full text-center tracking-widest font-black uppercase bg-white/5 border-white/10 text-white placeholder-slate-500 py-3.5 text-base rounded-2xl focus:border-sky-500 focus:bg-white focus:text-slate-800">
             </div>
             <button onclick="handleAuthLogin()" class="w-full bg-sky-600 hover:bg-sky-500 text-white py-3.5 rounded-2xl font-black text-sm shadow-lg shadow-sky-600/30 active:scale-[0.98] transition-all cursor-pointer">
                 🚀 تسجيل الدخول الآمن
@@ -82,7 +82,7 @@
     </section>
 
     <!-- السلايد بار الجانبي -->
-    <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-[300] hidden max-w-md mx-auto"></div>
+    <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-[300] hidden max-w-md md:max-w-4xl mx-auto"></div>
     <div id="app-sidebar" class="fixed top-0 right-0 bottom-0 w-72 bg-white z-[301] shadow-2xl p-6 flex flex-col justify-between sidebar-transition translate-x-full rounded-l-[2.5rem]">
         <div class="space-y-6 overflow-y-auto no-scrollbar flex-1">
             <!-- رأس السلايد بار -->
@@ -131,7 +131,7 @@
                         <p class="text-[8px] text-slate-500 font-bold">مدرسين لغة عربية</p>
                     </div>
                     <div class="p-3 bg-blue-50 rounded-xl text-center border border-blue-100/50">
-                        <p class="text-xs font-black text-blue-900" id="sb-count-english">0</p>
+                        <p class="text-xs font-black text-blue-950" id="sb-count-english">0</p>
                         <p class="text-[8px] text-slate-500 font-bold">مدرسين لغة إنجليزية</p>
                     </div>
                 </div>
@@ -149,7 +149,6 @@
                         <span class="text-xs font-bold text-slate-700">🔔 التنبيهات الفورية</span>
                         <span class="text-green-500 text-[10px] font-bold">مفعلة</span>
                     </div>
-                    <!-- زر تسجيل الخروج المضاف للعودة لبوابة الأكواد بأمان -->
                     <div onclick="logoutUser()" class="flex items-center justify-between p-3 hover:bg-amber-50 rounded-xl cursor-pointer transition-all text-amber-600">
                         <span class="text-xs font-black">🔒 تسجيل خروج من الحساب</span>
                         <span class="text-[10px]">🚪</span>
@@ -162,16 +161,14 @@
             </div>
         </div>
 
-        <!-- أسفل السلايد بار -->
         <div class="pt-4 border-t border-slate-100 text-center">
             <p class="text-[9px] font-bold text-slate-400">إصدار المنصة الذكية v4.2 Pro</p>
         </div>
     </div>
 
     <!-- واجهة بروفايل المدرس -->
-    <div id="teacher-profile-view" class="fixed inset-0 bg-white z-[200] hidden overflow-y-auto no-scrollbar max-w-md mx-auto">
+    <div id="teacher-profile-view" class="fixed inset-0 bg-white z-[200] hidden overflow-y-auto no-scrollbar max-w-md md:max-w-4xl mx-auto">
         <div class="relative h-48 bg-slate-900">
-            <!-- زر الخروج الآمن المخصص عند دخول المدرس بكوده الخاص -->
             <button id="tp-logout-btn" onclick="logoutUser()" class="absolute top-4 left-4 z-20 px-3 py-1.5 bg-rose-600 font-bold text-[10px] rounded-xl text-white shadow-lg hidden">تسجيل الخروج الآمن 🚪</button>
             <button id="tp-close-btn" onclick="closeTeacherProfile()" class="absolute top-4 right-4 z-20 w-10 h-10 bg-black/20 backdrop-blur-md rounded-full text-white">✕</button>
             <div class="absolute bottom-[-20px] right-6 flex items-end gap-4">
@@ -208,7 +205,7 @@
         </div>
 
         <!-- حاوية المواد بالشاشة الرئيسية -->
-        <div id="subjects-container" class="grid grid-cols-2 gap-4"></div>
+        <div id="subjects-container" class="grid grid-cols-2 md:grid-cols-3 gap-4"></div>
     </section>
 
     <!-- واجهة عرض الدورات والواجبات -->
@@ -218,16 +215,15 @@
             <span class="bg-sky-100 text-sky-600 text-[10px] px-3 py-1 rounded-full font-black">جدول المحاضرات والواجبات</span>
         </div>
         
-        <!-- تبويب داخلي مخصص لعرض الواجبات والدورات -->
         <div class="space-y-4">
             <h3 class="text-xs font-black text-slate-500 tracking-wider">🗓️ المحاضرات المجدولة</h3>
-            <div id="courses-list-container" class="space-y-4"></div>
+            <div id="courses-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
             
             <hr class="border-slate-100 my-4">
             
             <h3 class="text-xs font-black text-amber-600 tracking-wider">📝 الواجبات المدرسية المطلوبة</h3>
-            <div id="student-homeworks-container" class="space-y-3">
-                <p class="text-slate-400 text-xs italic text-center py-4">لا توجد واجبات معلنة حالياً لدوراتك.</p>
+            <div id="student-homeworks-container" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <p class="text-slate-400 text-xs italic text-center py-4 col-span-full">لا توجد واجبات معلنة حالياً لدوراتك.</p>
             </div>
         </div>
     </section>
@@ -300,70 +296,63 @@
             </div>
         </div>
 
-        <!-- إدارة المحتوى والواجبات المدمجة -->
+        <!-- إدارة المحتوى والواجبات -->
         <div id="adm-c-manage" class="admin-section hidden space-y-4">
-            <div class="admin-card space-y-3 border-indigo-100">
-                <h4 class="font-black text-sm text-indigo-700">📚 إدارة فصول ومحاضرات المدرس</h4>
-                
-                <select id="adm-c-select-t" class="w-full"></select>
-                
-                <select id="adm-c-grade" class="w-full">
-                    <option value="الأول متوسط">الأول متوسط</option>
-                    <option value="الثاني متوسط">الثاني متوسط</option>
-                    <option value="الثالث متوسط">الثالث متوسط</option>
-                    <option value="الرابع إعدادي">الرابع إعدادي</option>
-                    <option value="الخامس إعدادي">الخامس إعدادي</option>
-                    <option value="السادس إعدادي">السادس إعدادي</option>
-                </select>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="admin-card space-y-3 border-indigo-100">
+                    <h4 class="font-black text-sm text-indigo-700">📚 إدارة فصول ومحاضرات المدرس</h4>
+                    <select id="adm-c-select-t" class="w-full"></select>
+                    <select id="adm-c-grade" class="w-full">
+                        <option value="الأول متوسط">الأول متوسط</option>
+                        <option value="الثاني متوسط">الثاني متوسط</option>
+                        <option value="الثالث متوسط">الثالث متوسط</option>
+                        <option value="الرابع إعدادي">الرابع إعدادي</option>
+                        <option value="الخامس إعدادي">الخامس إعدادي</option>
+                        <option value="السادس إعدادي">السادس إعدادي</option>
+                    </select>
+                    <select id="adm-c-title" class="w-full">
+                        <option value="الفصل الأول">الفصل الأول</option>
+                        <option value="الفصل الثاني">الفصل الثاني</option>
+                        <option value="الفصل الثالث">الفصل الثالث</option>
+                        <option value="الفصل الرابع">الفصل الرابع</option>
+                        <option value="الفصل الخامس">الفصل الخامس</option>
+                        <option value="الفصل السادس">الفصل السادس</option>
+                        <option value="الفصل السابع">الفصل السابع</option>
+                        <option value="الفصل الثامن">الفصل الثامن</option>
+                        <option value="الفصل التاسع">الفصل التاسع</option>
+                        <option value="الفصل العاشر">الفصل العاشر</option>
+                    </select>
+                    <select id="adm-c-lecture-num" class="w-full">
+                        <option value="المحاضرة 1">المحاضرة 1</option>
+                        <option value="المحاضرة 2">المحاضرة 2</option>
+                        <option value="المحاضرة 3">المحاضرة 3</option>
+                        <option value="المحاضرة 4">المحاضرة 4</option>
+                        <option value="المحاضرة 5">المحاضرة 5</option>
+                        <option value="المحاضرة 6">المحاضرة 6</option>
+                        <option value="المحاضرة 7">المحاضرة 7</option>
+                        <option value="المحاضرة 8">المحاضرة 8</option>
+                        <option value="المحاضرة 9">المحاضرة 9</option>
+                        <option value="المحاضرة 10">المحاضرة 10</option>
+                    </select>
+                    <input type="text" id="adm-c-video" placeholder="رابط فيديو المحاضرة (YouTube)">
+                    <label class="bg-slate-100 p-3 rounded-xl border-2 border-dashed border-indigo-200 text-center cursor-pointer flex flex-col items-center justify-center gap-1">
+                        <span id="pdf-status" class="text-[11px] font-black text-indigo-600">📁 اضغط لاختيار ملف الملزمة (PDF)</span>
+                        <input type="file" id="adm-c-pdf" accept=".pdf" class="hidden">
+                    </label>
+                    <button onclick="actionAddChapter()" class="w-full bg-indigo-600 text-white py-3 rounded-xl font-black text-sm shadow-lg">حفظ ونشر المحاضرة</button>
+                </div>
 
-                <select id="adm-c-title" class="w-full">
-                    <option value="الفصل الأول">الفصل الأول</option>
-                    <option value="الفصل الثاني">الفصل الثاني</option>
-                    <option value="الفصل الثالث">الفصل الثالث</option>
-                    <option value="الفصل الرابع">الفصل الرابع</option>
-                    <option value="الفصل الخامس">الفصل الخامس</option>
-                    <option value="الفصل السادس">الفصل السادس</option>
-                    <option value="الفصل السابع">الفصل السابع</option>
-                    <option value="الفصل الثامن">الفصل الثامن</option>
-                    <option value="الفصل التاسع">الفصل التاسع</option>
-                    <option value="الفصل العاشر">الفصل العاشر</option>
-                </select>
-
-                <select id="adm-c-lecture-num" class="w-full">
-                    <option value="المحاضرة 1">المحاضرة 1</option>
-                    <option value="المحاضرة 2">المحاضرة 2</option>
-                    <option value="المحاضرة 3">المحاضرة 3</option>
-                    <option value="المحاضرة 4">المحاضرة 4</option>
-                    <option value="المحاضرة 5">المحاضرة 5</option>
-                    <option value="المحاضرة 6">المحاضرة 6</option>
-                    <option value="المحاضرة 7">المحاضرة 7</option>
-                    <option value="المحاضرة 8">المحاضرة 8</option>
-                    <option value="المحاضرة 9">المحاضرة 9</option>
-                    <option value="المحاضرة 10">المحاضرة 10</option>
-                </select>
-
-                <input type="text" id="adm-c-video" placeholder="رابط فيديو المحاضرة (YouTube)">
-                
-                <label class="bg-slate-100 p-3 rounded-xl border-2 border-dashed border-indigo-200 text-center cursor-pointer flex flex-col items-center justify-center gap-1">
-                    <span id="pdf-status" class="text-[11px] font-black text-indigo-600">📁 اضغط لاختيار ملف الملزمة (PDF)</span>
-                    <input type="file" id="adm-c-pdf" accept=".pdf" class="hidden">
-                </label>
-                
-                <button onclick="actionAddChapter()" class="w-full bg-indigo-600 text-white py-3 rounded-xl font-black text-sm shadow-lg">حفظ ونشر المحاضرة</button>
-            </div>
-
-            <!-- الحقل الجديد: إضافة ونشر واجب للدورة مخصص -->
-            <div class="admin-card space-y-3 border-purple-100 bg-purple-50/5">
-                <h4 class="font-black text-sm text-purple-700">📝 نشر واجب منزلي جديد لدورة</h4>
-                <select id="adm-hw-course" class="w-full"></select>
-                <input type="text" id="adm-hw-title" placeholder="عنوان أو موضوع الواجب (مثال: حل تمارين ص١٥)">
-                <textarea id="adm-hw-desc" rows="2" placeholder="تفاصيل وملاحظات الأستاذ للواجب المطلوب..." class="w-full text-xs font-bold resize-none"></textarea>
-                
-                <label class="bg-slate-100 p-2.5 rounded-xl border-2 border-dashed border-purple-200 text-center cursor-pointer flex flex-col items-center justify-center gap-0.5">
-                    <span id="hw-pdf-status" class="text-[10px] font-black text-purple-600">📁 ملف صيغة الواجب إن وجد (PDF)</span>
-                    <input type="file" id="adm-hw-pdf" accept=".pdf" class="hidden">
-                </label>
-                <button onclick="actionAddHomework()" class="w-full bg-purple-600 text-white py-2.5 rounded-xl font-black text-xs shadow-md">نشر وتعميم الواجب فوراً</button>
+                <div class="admin-card space-y-3 border-purple-100 bg-purple-50/5">
+                    <h4 class="font-black text-sm text-purple-700">📝 نشر واجب منزلي جديد لدورة</h4>
+                    <select id="adm-hw-course" class="w-full"></select>
+                    <input type="text" id="adm-hw-title" placeholder="عنوان أو موضوع الواجب (مثال: حل تمارين ص١٥)">
+                    <textarea id="adm-hw-desc" rows="2" placeholder="تفاصيل وملاحظات الأستاذ للواجب المطلوب..." class="w-full text-xs font-bold resize-none"></textarea>
+                    <label class="bg-slate-100 p-2.5 rounded-xl border-2 border-dashed border-purple-200 text-center cursor-pointer flex flex-col items-center justify-center gap-0.5">
+                        <span id="hw-pdf-status" class="text-[10px] font-black text-purple-600">📁 ملف صيغة الواجب إن وجد (PDF)</span>
+                        <input type="file" id="adm-hw-pdf" accept=".pdf" class="hidden">
+                    </label>
+                    <button onclick="actionAddHomework()" class="w-full bg-purple-600 text-white py-2.5 rounded-xl font-black text-xs shadow-md">نشر وتعميم الواجب فوراً</button>
+                </div>
             </div>
 
             <!-- إضافة دورة جديدة -->
@@ -371,14 +360,11 @@
                 <h4 class="font-black text-sm text-amber-600">📅 إضافة دورة جديدة (كورس)</h4>
                 <input type="text" id="adm-co-title" placeholder="اسم الدورة">
                 <select id="adm-co-teacher" class="w-full"></select>
-                
                 <div class="flex flex-col gap-1">
                     <label class="text-[11px] font-bold text-slate-500 mr-1">⏰ وقت بدء المحاضرة:</label>
                     <input type="time" id="adm-co-time" class="w-full">
                 </div>
-
                 <input type="number" id="adm-co-duration" placeholder="مدة المحاضرة (بالساعات - مثال: 2)" min="1">
-
                 <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 space-y-2">
                     <label class="text-[11px] font-bold text-slate-500 block">📅 الأيام المحددة للدورة:</label>
                     <div class="grid grid-cols-3 gap-2 text-[11px] font-bold text-slate-700">
@@ -390,7 +376,6 @@
                         <label class="flex items-center gap-1"><input type="checkbox" name="co-days" value="الخميس"> الخميس</label>
                     </div>
                 </div>
-
                 <div class="flex items-center justify-between p-3 bg-amber-50/50 border border-amber-100 rounded-xl">
                     <div class="flex flex-col">
                         <span class="text-xs font-black text-amber-800">🔔 تفعيل التنبيه الذكي قبل بـ 24 ساعة</span>
@@ -401,7 +386,6 @@
                         <div class="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-amber-500"></div>
                     </label>
                 </div>
-
                 <input type="number" id="adm-co-count" placeholder="عدد الطلاب المسجلين">
                 <button onclick="actionAddCourse()" class="w-full bg-amber-500 text-white py-3 rounded-xl font-black text-sm shadow-lg">حفظ الدورة</button>
             </div>
@@ -409,72 +393,68 @@
 
         <!-- إدارة الطلاب -->
         <div id="adm-s-manage" class="admin-section hidden space-y-4">
-            <div class="admin-card space-y-3 border-sky-100">
-                <h4 class="font-black text-sm text-sky-700">👤 تسجيل طالب جديد وتوليد كود الدخول</h4>
-                <div class="flex flex-col gap-2">
-                    <input type="text" id="adm-s-name" placeholder="اسم الطالب الثلاثي">
-                    <input type="tel" id="adm-s-phone" placeholder="رقم هاتف الطالب">
-                    <input type="text" id="adm-s-parent" placeholder="اسم ولي الأمر">
-                    <input type="tel" id="adm-s-parent-phone" placeholder="رقم هاتف ولي الأمر">
-                    
-                    <select id="adm-s-grade" class="w-full">
-                        <option value="الأول متوسط">الأول متوسط</option>
-                        <option value="الثاني متوسط">الثاني متوسط</option>
-                        <option value="الثالث متوسط">الثالث متوسط</option>
-                        <option value="الرابع إعدادي">الرابع إعدادي</option>
-                        <option value="الخامس إعدادي">الخامس إعدادي</option>
-                        <option value="السادس إعدادي">السادس إعدادي</option>
-                    </select>
-
-                    <select id="adm-s-type" class="w-full" onchange="toggleCourseSelection()">
-                        <option value="إلكتروني">إلكتروني عام</option>
-                        <option value="دورات">دورات خاصة</option>
-                    </select>
-
-                    <select id="adm-s-course" class="w-full"></select>
-
-                    <!-- حقول الحسابات المدمجة الذكية للتسجيل -->
-                    <div class="grid grid-cols-2 gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200">
-                        <div class="flex flex-col gap-1">
-                            <span class="text-[10px] font-bold text-slate-500 mr-1">💰 سعر الاشتراك الكلي:</span>
-                            <input type="number" id="adm-s-price" placeholder="مثال: 150000" class="w-full">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="admin-card space-y-3 border-sky-100">
+                    <h4 class="font-black text-sm text-sky-700">👤 تسجيل طالب جديد وتوليد كود الدخول</h4>
+                    <div class="flex flex-col gap-2">
+                        <input type="text" id="adm-s-name" placeholder="اسم الطالب الثلاثي">
+                        <input type="tel" id="adm-s-phone" placeholder="رقم هاتف الطالب">
+                        <input type="text" id="adm-s-parent" placeholder="اسم ولي الأمر">
+                        <input type="tel" id="adm-s-parent-phone" placeholder="رقم هاتف ولي الأمر">
+                        <select id="adm-s-grade" class="w-full">
+                            <option value="الأول متوسط">الأول متوسط</option>
+                            <option value="الثاني متوسط">الثاني متوسط</option>
+                            <option value="الثالث متوسط">الثالث متوسط</option>
+                            <option value="الرابع إعدادي">الرابع إعدادي</option>
+                            <option value="الخامس إعدادي">الخامس إعدادي</option>
+                            <option value="السادس إعدادي">السادس إعدادي</option>
+                        </select>
+                        <select id="adm-s-type" class="w-full" onchange="toggleCourseSelection()">
+                            <option value="إلكتروني">إلكتروني عام</option>
+                            <option value="دورات">دورات خاصة</option>
+                        </select>
+                        <select id="adm-s-course" class="w-full"></select>
+                        <div class="grid grid-cols-2 gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                            <div class="flex flex-col gap-1">
+                                <span class="text-[10px] font-bold text-slate-500 mr-1">💰 سعر الاشتراك الكلي:</span>
+                                <input type="number" id="adm-s-price" placeholder="مثال: 150000" class="w-full">
+                            </div>
+                            <div class="flex flex-col gap-1">
+                                <span class="text-[10px] font-bold text-slate-500 mr-1">💵 المبلغ المدفوع حالياً:</span>
+                                <input type="number" id="adm-s-paid" placeholder="مثال: 50000" class="w-full">
+                            </div>
                         </div>
-                        <div class="flex flex-col gap-1">
-                            <span class="text-[10px] font-bold text-slate-500 mr-1">💵 المبلغ المدفوع حالياً:</span>
-                            <input type="number" id="adm-s-paid" placeholder="مثال: 50000" class="w-full">
-                        </div>
+                        <button onclick="actionRegisterStudent()" class="bg-sky-600 text-white py-3 rounded-xl font-black text-sm shadow-lg mt-1">
+                            ✨ تسجيل الطالب وتوليد كود الدخول
+                        </button>
                     </div>
-
-                    <button onclick="actionRegisterStudent()" class="bg-sky-600 text-white py-3 rounded-xl font-black text-sm shadow-lg mt-1">
-                        ✨ تسجيل الطالب وتوليد كود الدخول
-                    </button>
                 </div>
-            </div>
 
-            <div class="admin-card border-rose-100 bg-rose-50/20">
-                <h4 class="font-black text-sm text-rose-600 mb-2">🔔 تبليغات الحضور الحالية</h4>
-                <div id="admin-attendance-logs" class="space-y-2 max-h-48 overflow-y-auto no-scrollbar text-[11px]">
-                    <p class="text-slate-400 italic text-center py-2">لا توجد تبليغات حضور بعد</p>
+                <div class="admin-card border-rose-100 bg-rose-50/20">
+                    <h4 class="font-black text-sm text-rose-600 mb-2">🔔 تبليغات الحضور الحالية</h4>
+                    <div id="admin-attendance-logs" class="space-y-2 max-h-64 overflow-y-auto no-scrollbar text-[11px]">
+                        <p class="text-slate-400 italic text-center py-2">لا توجد تبليغات حضور بعد</p>
+                    </div>
                 </div>
             </div>
 
             <div class="admin-card">
                 <h4 class="font-black text-sm text-slate-700 mb-2">👥 قائمة الطلاب المسجلين</h4>
-                
                 <div class="mb-4 relative">
                     <input type="text" id="student-search-input" oninput="refreshStudentsList()" placeholder="🔍 ابحث عن الطالب بالاسم هنا..." class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2 px-4 text-xs font-bold outline-none focus:border-sky-500">
                 </div>
-
-                <div id="students-list" class="space-y-3"></div>
+                <div id="students-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
             </div>
         </div>
 
         <!-- صندوق الحسابات والمستحقات والتقارير الشاملة -->
         <div id="adm-f-manage" class="admin-section hidden space-y-4">
             <div class="admin-card space-y-3 border-emerald-100">
-                <h4 class="font-black text-sm text-emerald-700">📊 الملخص المالي العام والتقارير للأرباح</h4>
+                <div class="flex justify-between items-center mb-1">
+                    <h4 class="font-black text-sm text-emerald-700">📊 الملخص المالي والتقارير للأرباح</h4>
+                    <button onclick="printFinancialReport()" class="bg-emerald-600 text-white text-[9px] font-black px-2.5 py-1.5 rounded-xl shadow-xs hover:bg-emerald-500 transition-all">🖨️ طباعة التقرير</button>
+                </div>
                 
-                <!-- فلاتر التقارير الدورية (شهري وسنوي) -->
                 <div class="grid grid-cols-2 gap-2 mb-2">
                     <div class="flex flex-col gap-1">
                         <span class="text-[9px] font-bold text-slate-400">📅 فلتر حسب الشهر:</span>
@@ -504,8 +484,7 @@
                     </div>
                 </div>
 
-                <!-- شبكة لوحة الإحصائيات والأرباح الفردية والكلية -->
-                <div class="grid grid-cols-2 gap-2 text-center">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-center">
                     <div class="bg-emerald-50 border border-emerald-100 p-2.5 rounded-xl">
                         <p class="text-[9px] font-bold text-slate-500">📥 إجمالي المقبوضات (أقساط)</p>
                         <p id="fin-total-in" class="text-xs font-black text-emerald-700">0 د.ع</p>
@@ -524,65 +503,64 @@
                     </div>
                 </div>
 
-                <!-- حاوية صافي الأرباح الرئيسية للمنصة -->
                 <div class="p-3 bg-gradient-to-r from-sky-600 to-teal-600 rounded-2xl text-center text-white shadow-md">
                     <p class="text-[10px] font-bold opacity-90">💰 صافي أرباح المنصة الفعلي للتقرير المحدد</p>
                     <p id="fin-net-profit" class="text-base font-black mt-0.5">0 د.ع</p>
                 </div>
             </div>
 
-            <!-- إضافة حقل جديد: تسجيل وإدخال مصاريف المنصة العامة -->
-            <div class="admin-card space-y-3 border-amber-200 bg-amber-50/10">
-                <h4 class="font-black text-sm text-amber-700 flex items-center gap-1">💸 تسجيل مصروفات عامة للمنصة</h4>
-                <div class="flex flex-col gap-2">
-                    <input type="text" id="adm-expense-title" placeholder="عنوان المصروف (مثال: إيجار، إنترنت، كهرباء)">
-                    <input type="number" id="adm-expense-amount" placeholder="المبلغ المصروف بالدنانير">
-                    <button onclick="actionSubmitExpense()" class="bg-amber-600 text-white py-2.5 rounded-xl font-black text-xs shadow-md">
-                        ✔ قيد وحفظ المصروف الحالي
-                    </button>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="admin-card space-y-3 border-amber-200 bg-amber-50/10">
+                    <h4 class="font-black text-sm text-amber-700 flex items-center gap-1">💸 تسجيل مصروفات عامة للمنصة</h4>
+                    <div class="flex flex-col gap-2">
+                        <input type="text" id="adm-expense-title" placeholder="عنوان المصروف (مثال: إيجار، إنترنت، كهرباء)">
+                        <input type="number" id="adm-expense-amount" placeholder="المبلغ المصروف بالدنانير">
+                        <button onclick="actionSubmitExpense()" class="bg-amber-600 text-white py-2.5 rounded-xl font-black text-xs shadow-md">
+                            ✔ قيد وحفظ المصروف الحالي
+                        </button>
+                    </div>
+                </div>
+
+                <div class="admin-card space-y-3 border-purple-200 bg-purple-50/10">
+                    <h4 class="font-black text-sm text-purple-700 flex items-center gap-1">💸 صرف قسط مالي للمدرس</h4>
+                    <div class="flex flex-col gap-2">
+                        <select id="adm-f-teacher-select" class="w-full" onchange="updateTeacherFinCourses()"></select>
+                        <select id="adm-f-course-select" class="w-full"></select>
+                        <input type="number" id="adm-f-teacher-amount" placeholder="المبلغ المراد صرفه للأستاذ">
+                        <button onclick="actionSubmitTeacherPayment()" class="bg-purple-600 text-white py-3 rounded-xl font-black text-xs shadow-md">
+                            🖨️ تأكيد الصرف وتوليد وصل المدرس
+                        </button>
+                    </div>
                 </div>
             </div>
 
-            <!-- الحقل الجديد: حقل حسابات المدرسين وصرف المستحقات -->
-            <div class="admin-card space-y-3 border-purple-200 bg-purple-50/10">
-                <h4 class="font-black text-sm text-purple-700 flex items-center gap-1">💸 صرف قسط مالي للمدرس</h4>
-                <div class="flex flex-col gap-2">
-                    <select id="adm-f-teacher-select" class="w-full" onchange="updateTeacherFinCourses()"></select>
-                    <select id="adm-f-course-select" class="w-full"></select>
-                    <input type="number" id="adm-f-teacher-amount" placeholder="المبلغ المراد صرفه للأستاذ">
-                    <button onclick="actionSubmitTeacherPayment()" class="bg-purple-600 text-white py-3 rounded-xl font-black text-xs shadow-md">
-                        🖨️ تأكيد الصرف وتوليد وصل المدرس
-                    </button>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="admin-card border-amber-100">
+                    <h4 class="font-black text-sm text-amber-700 mb-2">📋 سجل تفاصيل مصاريف المنصة العامة</h4>
+                    <div id="fin-expenses-list" class="space-y-2 max-h-40 overflow-y-auto no-scrollbar text-[11px]">
+                        <p class="text-slate-400 italic text-center py-2">لا توجد مصاريف عامة مسجلة بعد.</p>
+                    </div>
+                </div>
+
+                <div class="admin-card border-purple-100">
+                    <h4 class="font-black text-sm text-purple-700 mb-2">📋 سجل وصولات المدرسين المصروفة</h4>
+                    <div id="fin-teacher-receipts-list" class="space-y-2 max-h-40 overflow-y-auto no-scrollbar text-[11px]">
+                        <p class="text-slate-400 italic text-center py-2">لا توجد وصولات مصروفة للمدرسين بعد.</p>
+                    </div>
+                </div>
+
+                <div class="admin-card border-sky-100">
+                    <h4 class="font-black text-sm text-slate-700 mb-2">📋 سجل وصولات أقساط الطلاب المقبوضة</h4>
+                    <div id="fin-receipts-list" class="space-y-2 max-h-40 overflow-y-auto no-scrollbar text-[11px]">
+                        <p class="text-slate-400 italic text-center py-4">لا توجد وصولات مالية بعد.</p>
+                    </div>
                 </div>
             </div>
 
-            <!-- حقل عرض: سجل المصاريف العامة للمنصة -->
-            <div class="admin-card border-amber-100">
-                <h4 class="font-black text-sm text-amber-700 mb-2">📋 سجل تفاصيل مصاريف المنصة العامة</h4>
-                <div id="fin-expenses-list" class="space-y-2 max-h-40 overflow-y-auto no-scrollbar text-[11px]">
-                    <p class="text-slate-400 italic text-center py-2">لا توجد مصاريف عامة مسجلة بعد.</p>
-                </div>
-            </div>
-
-            <!-- الحقل الجديد: سجل وصولات المدرسين المصروفة -->
             <div class="admin-card border-purple-100">
-                <h4 class="font-black text-sm text-purple-700 mb-2">📋 سجل وصولات المدرسين المصروفة</h4>
-                <div id="fin-teacher-receipts-list" class="space-y-2 max-h-40 overflow-y-auto no-scrollbar text-[11px]">
-                    <p class="text-slate-400 italic text-center py-2">لا توجد وصولات مصروفة للمدرسين بعد.</p>
-                </div>
-            </div>
-
-            <div class="admin-card">
-                <h4 class="font-black text-sm text-slate-700 mb-2">📋 سجل وصولات أقساط الطلاب المقبوضة</h4>
-                <div id="fin-receipts-list" class="space-y-2 max-h-48 overflow-y-auto no-scrollbar text-[11px]">
-                    <p class="text-slate-400 italic text-center py-4">لا توجد وصولات مالية بعد.</p>
-                </div>
-            </div>
-
-            <div class="admin-card border-purple-100">
-                <h4 class="font-black text-sm text-purple-700 mb-2">👨‍🏫 مستحقات المدرسين من الاشتراكات</h4>
-                <div id="fin-teachers-list" class="space-y-2 text-[11px]">
-                    <p class="text-slate-400 italic text-center py-2">لا يوجد مدرسين مسجلين لاحتساب نسبهم.</p>
+                <h4 class="font-black text-sm text-purple-700 mb-2">📋 مستحقات المدرسين من الاشتراكات</h4>
+                <div id="fin-teachers-list" class="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px]">
+                    <p class="text-slate-400 italic text-center py-2 col-span-full">لا يوجد مدرسين مسجلين لاحتساب نسبهم.</p>
                 </div>
             </div>
         </div>
@@ -590,7 +568,7 @@
 
     <!-- مودال تعديل بيانات الطالب المنبثق -->
     <div id="edit-student-modal" class="fixed inset-0 bg-slate-900/60 z-[400] hidden items-end justify-center backdrop-blur-sm">
-        <div class="bg-white w-full rounded-t-[3rem] p-6 space-y-4 max-h-[85vh] overflow-y-auto">
+        <div class="bg-white w-full max-w-md rounded-t-[3rem] p-6 space-y-4 max-h-[85vh] overflow-y-auto">
             <h3 class="text-xl font-black text-slate-800 tracking-tighter">✏️ تعديل بيانات الطالب</h3>
             <input type="hidden" id="edit-s-id">
             <div class="flex flex-col gap-2">
@@ -598,7 +576,6 @@
                 <input type="tel" id="edit-s-phone" placeholder="رقم هاتف الطالب">
                 <input type="text" id="edit-s-parent" placeholder="اسم ولي الأمر">
                 <input type="tel" id="edit-s-parent-phone" placeholder="رقم هاتف ولي الأمر">
-                
                 <select id="edit-s-grade" class="w-full">
                     <option value="الأول متوسط">الأول متوسط</option>
                     <option value="الثاني متوسط">الثاني متوسط</option>
@@ -607,12 +584,10 @@
                     <option value="الخامس إعدادي">الخامس إعدادي</option>
                     <option value="السادس إعدادي">السادس إعدادي</option>
                 </select>
-
                 <select id="edit-s-type" class="w-full" onchange="toggleEditCourseSelection()">
                     <option value="إلكتروني">إلكتروني عام</option>
                     <option value="دورات">دورات خاصة</option>
                 </select>
-
                 <select id="edit-s-course" class="w-full"></select>
             </div>
             <div class="grid grid-cols-2 gap-2 pt-2">
@@ -624,7 +599,7 @@
 
     <!-- مودال تسديد دفعة جديدة منبثق -->
     <div id="pay-modal" class="fixed inset-0 bg-slate-900/60 z-[410] hidden items-end justify-center backdrop-blur-sm">
-        <div class="bg-white w-full rounded-t-[3rem] p-6 space-y-4">
+        <div class="bg-white w-full max-w-md rounded-t-[3rem] p-6 space-y-4">
             <h3 class="text-xl font-black text-slate-800 tracking-tighter">💵 تسجيل دفعة مالية جديدة</h3>
             <input type="hidden" id="pay-s-id">
             <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100 text-xs text-slate-600 space-y-1">
@@ -644,8 +619,8 @@
         </div>
     </div>
 
-    <!-- شريط التنقل السفلي المطور ليشمل زر الـ AI -->
-    <nav id="app-nav-bar" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/90 backdrop-blur-md border-t border-slate-100 p-3 flex justify-around rounded-t-[2.5rem] shadow-2xl z-50">
+    <!-- شريط التنقل السفلي المطور -->
+    <nav id="app-nav-bar" class="fixed bottom-0 left-0 right-0 max-w-md md:max-w-4xl mx-auto bg-white/90 backdrop-blur-md border-t border-slate-100 p-3 flex justify-around rounded-t-[2.5rem] shadow-2xl z-50">
         <button onclick="showSection('home')" id="nav-home" class="flex flex-col items-center gap-0.5 text-sky-600 transition-all"><span class="text-xl">🏠</span><span class="text-[9px] font-black tracking-tight">الرئيسية</span></button>
         <button onclick="showSection('courses')" id="nav-courses" class="flex flex-col items-center gap-0.5 text-slate-300 transition-all"><span class="text-xl opacity-50">🎓</span><span class="text-[9px] font-bold">الدورات</span></button>
         <button onclick="showSection('ai')" id="nav-ai" class="flex flex-col items-center gap-0.5 text-slate-300 transition-all"><span class="text-xl opacity-50">🤖</span><span class="text-[9px] font-bold">AI الذكي</span></button>
@@ -654,7 +629,7 @@
 
     <!-- مودال اختيار المدرسين -->
     <div id="sub-modal" class="fixed inset-0 bg-slate-900/60 z-[100] hidden items-end justify-center backdrop-blur-sm">
-        <div class="bg-white w-full rounded-t-[3rem] p-8 space-y-6 max-h-[80vh] overflow-y-auto">
+        <div class="bg-white w-full max-w-md rounded-t-[3rem] p-8 space-y-6 max-h-[80vh] overflow-y-auto">
             <h3 id="modal-title" class="text-2xl font-black text-slate-800 tracking-tighter"></h3>
             <div id="modal-body" class="grid grid-cols-1 gap-4"></div>
             <button onclick="closeModal()" class="w-full bg-slate-100 text-slate-500 py-3 rounded-2xl font-bold text-sm mt-4">إغلاق القائمة</button>
@@ -662,17 +637,16 @@
     </div>
 
     <script>
-        // دمج وتوسيع قاعدة البيانات لتشمل منظومة الحسابات، والواجبات والمصاريف
         let db = JSON.parse(localStorage.getItem('MN_EDU_DB')) || {
             subjects: ["الرياضيات", "الكيمياء", "الفيزياء", "الاحياء", "اللغة العربية", "اللغة الانجليزية"],
             teachers: [],
             students: [],
             courses: [],
-            homeworks: [], // قاعدة بيانات الواجبات المضافة حديثاً للدورات
-            attendanceLogs: [],
-            payments: [], // سجل الوصولات والدفعات الماليّة للطلاب
-            teacherPayments: [], // قاعدة بيانات وصولات المدرسين المصروفة
-            expenses: [] // سجل المصاريف التشغيلية المضافة للمنصة
+            homeworks: [], 
+            attendanceLogs: [], 
+            payments: [], 
+            teacherPayments: [], 
+            expenses: [] 
         };
 
         if (!db.subjects.includes("اللغة العربية")) db.subjects.push("اللغة العربية");
@@ -681,6 +655,7 @@
         if (!db.teacherPayments) db.teacherPayments = []; 
         if (!db.expenses) db.expenses = []; 
         if (!db.homeworks) db.homeworks = []; 
+        if (!db.attendanceLogs) db.attendanceLogs = [];
 
         const subStyles = {
             'الرياضيات': {icon:'📐', class:'style-math'},
@@ -691,7 +666,6 @@
             'اللغة الانجليزية': {icon:'🔤', class:'style-english'}
         };
 
-        // --- مصفوفة بيانات السلايدر لتسهيل التحكم بالإعلانات والنصوص ---
         const slidesData = [
             { title: "لوحة تحكم ذكية", sub: "إدارة المدرسين والطلاب في مكان واحد", class: "slide-1" },
             { title: "احصائيات مالية دقيقة", sub: "متابعة الأقساط وصافي الأرباح أولاً بأول", class: "slide-2" },
@@ -699,6 +673,20 @@
         ];
         let currentSlideIndex = 0;
         let sliderInterval;
+
+        window.onload = function() {
+            initSlider();
+            populateStaticDropdowns();
+            refreshUI();
+            toggleCourseSelection();
+        };
+
+        function populateStaticDropdowns() {
+            const tSubSelect = document.getElementById('adm-t-sub');
+            if (tSubSelect) {
+                tSubSelect.innerHTML = db.subjects.map(s => `<option value="${s}">${s}</option>`).join('');
+            }
+        }
 
         function initSlider() {
             const dotsContainer = document.getElementById('slider-dots');
@@ -753,7 +741,6 @@
             startSliderAutoPlay();
         }
 
-        // 🛡️ دالة نظام التحقق من الأكواد وبوابات الدخول
         function handleAuthLogin() {
             const codeInput = document.getElementById('auth-code-input').value.trim();
             if (!codeInput) return alert("يرجى إدخال كود الصلاحية المخصص لك أولاً.");
@@ -773,7 +760,6 @@
                 sessionStorage.setItem('CURRENT_USER_ROLE', 'teacher');
                 sessionStorage.setItem('TEACHER_USER_ID', matchedTeacher.id);
                 document.getElementById('auth-gate-view').classList.add('hidden');
-                
                 document.getElementById('tp-close-btn').classList.add('hidden');
                 document.getElementById('tp-logout-btn').classList.remove('hidden');
                 openTeacherProfile(matchedTeacher.id);
@@ -785,15 +771,13 @@
                 sessionStorage.setItem('CURRENT_USER_ROLE', 'student');
                 sessionStorage.setItem('STUDENT_USER_CODE', matchedStudent.code);
                 document.getElementById('auth-gate-view').classList.add('hidden');
-                
                 document.getElementById('nav-admin').classList.add('hidden');
                 document.getElementById('sb-student-name').innerText = matchedStudent.name;
-                
                 showSection('home');
                 return;
             }
 
-            alert("❌ الكود المدخل غير صحيح أو غير مسجل بقاعدة البيانات!");
+            alert("❌ الكود أو الاسم المدخل غير صحيح أو غير مسجل بقاعدة البيانات!");
         }
 
         function logoutUser() {
@@ -806,7 +790,6 @@
         function toggleSidebar() {
             const sidebar = document.getElementById('app-sidebar');
             const overlay = document.getElementById('sidebar-overlay');
-            
             if (sidebar.classList.contains('translate-x-full')) {
                 overlay.classList.remove('hidden');
                 sidebar.classList.remove('translate-x-full');
@@ -867,8 +850,8 @@
                 b.classList.remove('bg-sky-600', 'text-white', 'shadow-md');
                 b.classList.add('bg-white', 'text-slate-400');
             });
-            if(event && event.target) {
-                event.target.classList.add('bg-sky-600', 'text-white', 'shadow-md');
+            if(window.event && window.event.target) {
+                window.event.target.classList.add('bg-sky-600', 'text-white', 'shadow-md');
             }
         }
 
@@ -902,7 +885,6 @@
             });
         }
 
-        // إدارة رفع ملفات بي دي اف الخاصة بالواجبات المنشورة
         let tempHwPdfData = "";
         const hwPdfInput = document.getElementById('adm-hw-pdf');
         if(hwPdfInput) {
@@ -921,7 +903,7 @@
         function actionSaveTeacher() {
             const name = document.getElementById('adm-t-name').value;
             const sub = document.getElementById('adm-t-sub').value;
-            if(!name || !tempImg) return alert("يرجى ملء البيانات");
+            if(!name || !tempImg) return alert("يرجى ملء البيانات واختيار الصورة");
             db.teachers.push({ id: Date.now(), name, sub, img: tempImg, gradeData: {} });
             tempImg = ""; document.getElementById('adm-t-name').value = "";
             document.getElementById('img-status').innerText = "اختر صورة المدرس";
@@ -971,7 +953,6 @@
             }
         }
 
-        // دالة حفظ ونشر واجب منزلي جديد للدورات المخصصة
         function actionAddHomework() {
             const courseName = document.getElementById('adm-hw-course').value;
             const title = document.getElementById('adm-hw-title').value;
@@ -1014,7 +995,6 @@
             }
         }
 
-        // 🤖 دالة محاكاة وتحليل أسئلة الذكاء الاصطناعي AI بشكل فوري ذكي
         function askAiAssistant() {
             const prompt = document.getElementById('ai-prompt-input').value.trim();
             if(!prompt) return alert("يرجى كتابة سؤالك أولاً ليقوم الذكاء الاصطناعي بالإجابة.");
@@ -1026,7 +1006,6 @@
             textResponse.innerText = "⏳ جاري تفكيك السؤال وتحليل المعطيات العلمية والتربوية ملقماً فورياً...";
 
             setTimeout(() => {
-                // محاكاة إجابة توليدية دقيقة مبنية على بنية الأسئلة التعليمية والمنهجية للطلاب لعام 2026
                 textResponse.innerText = `قمت بتحليل طلبك بدقة: "${prompt}"\n\n💡 الشرح التربوي المبسط:\nبناءً على القواعد والمناهج التعليمية المعتمدة، فإن هذا المفهوم يتطلب فهم الأساسيات الفرعية وتطبيق القوانين الرياضية/العلمية المناسبة بشكل تتابعي.\n\n📝 خطوات الحل والمقترحات:\n١. قم بمراجعة الفصل الدراسي المرتبط بالسؤال والملخص المرفق من الأستاذ.\n٢. طبق القانون الأساسي للمسألة وعوّض المعطيات العددية بدقة.\n٣. تأكد من توحيد الوحدات القياسية قبل استخراج الناتج النهائي لتفادي الأخطاء.\n\n🌟 نصيحة المنصة: يمكنك الاستعانة بقسم المحاضرات والملامز لمدرس المادة المتاح على حسابك لمزيد من التطبيقات العملية الرائعة!`;
             }, 1200);
         }
@@ -1149,6 +1128,26 @@
             alert(`🎉 تم تسجيل الطالب بنجاح وتوليد الوصل المالي!\n🔑 كود الدخول المولد له هو: ${studentCode}`);
         }
 
+        function actionCheckInAttendance(studentId) {
+            const s = db.students.find(student => student.id == studentId);
+            if(!s) return;
+
+            const now = new Date();
+            const formattedTime = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} ${now.getHours() >= 12 ? 'مساءً' : 'صباحاً'}`;
+            const formattedDate = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')}`;
+
+            if(!db.attendanceLogs) db.attendanceLogs = [];
+            
+            db.attendanceLogs.unshift({
+                id: 'ATT-' + Date.now(),
+                studentName: s.name,
+                time: `${formattedDate} | ${formattedTime}`
+            });
+
+            refreshUI();
+            alert(`📲 [حضور ذكي]: تم تسجيل دخول الطالب (${s.name}) إلى القاعة بنجاح.\n🔔 تم إشعار ولي أمره تلقائياً: "${s.parent}، وصل ابنكم لمقر المنصة في تمام الساعة ${formattedTime}."`);
+        }
+
         function openEditStudent(id) {
             const s = db.students.find(student => student.id == id);
             if(!s) return;
@@ -1234,7 +1233,7 @@
         function actionSubmitNewPayment() {
             const id = document.getElementById('pay-s-id').value;
             const amount = parseFloat(document.getElementById('pay-amount-input').value) || 0;
-            if (amount <= 0) return alert("يرجى إدخال مبلغ صحيح ومقبول.");
+            if (amount <= 0) return alert("يرجى إدخال مبلغ صحيح.");
 
             const index = db.students.findIndex(s => s.id == id);
             if(index > -1) {
@@ -1261,7 +1260,7 @@
 
                 closePayModal();
                 refreshUI();
-                alert(`💸 تم استلام وقبض ${amount.toLocaleString()} د.ع وتوليد وصل الاستلام المالي بنجاح!`);
+                alert(`💸 تم استلام وقبض ${amount.toLocaleString()} د.ع وتوليد الوصل المالي بنجاح!`);
             }
         }
 
@@ -1389,6 +1388,65 @@
                     <div style="margin-top: 60px; display: flex; justify-content: space-between; font-size: 15px; font-weight: bold;">
                         <div style="text-align: center; width: 45%;">توقيع الحسابات واستلام الصندوق:<br><br>_____________________</div>
                         <div style="text-align: center; width: 45%;">توقيع الطالب أو ولي أمره:<br><br>_____________________</div>
+                    </div>
+                </div>
+            `;
+
+            setTimeout(() => { window.print(); }, 400);
+        }
+
+        function printFinancialReport() {
+            const monthFilter = document.getElementById('fin-filter-month').value;
+            const yearFilter = document.getElementById('fin-filter-year').value;
+
+            let totalIn = 0; let totalExpenses = 0; let totalTeacherPaid = 0; let totalDebt = 0;
+
+            const filteredPayments = db.payments.filter(p => {
+                return (monthFilter === "كل الأشهر" || p.date.includes(monthFilter)) && (yearFilter === "كل السنين" || p.date.startsWith(yearFilter));
+            });
+            filteredPayments.forEach(p => totalIn += p.amount);
+
+            const filteredExpenses = (db.expenses || []).filter(e => {
+                return (monthFilter === "كل الأشهر" || e.date.includes(monthFilter)) && (yearFilter === "كل السنين" || e.date.startsWith(yearFilter));
+            });
+            filteredExpenses.forEach(e => totalExpenses += e.amount);
+
+            const filteredTeacherPayments = (db.teacherPayments || []).filter(tp => {
+                return (monthFilter === "كل الأشهر" || tp.date.includes(monthFilter)) && (yearFilter === "كل السنين" || tp.date.startsWith(yearFilter));
+            });
+            filteredTeacherPayments.forEach(tp => totalTeacherPaid += tp.amount);
+            db.students.forEach(s => totalDebt += ((s.totalPrice || 0) - (s.paidPrice || 0)));
+
+            const netProfit = totalIn - totalExpenses - totalTeacherPaid;
+            const printArea = document.getElementById('print-card-area');
+
+            printArea.innerHTML = `
+                <div style="direction: rtl; font-family: 'Cairo', sans-serif; padding: 15mm; width: 210mm; background: white; box-sizing: border-box;">
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <h1 style="font-size: 24px; font-weight: 900; margin: 0;">منصة الرافدين التعليمية - ميزان المراجعة والأرباح العامة</h1>
+                        <p style="font-size: 13px; color: #475569; margin: 5px 0 0 0;">تقرير دوري عن: السلسلة الزمنية [ الشهر: ${monthFilter.replace(/\//g,'')} | السنة: ${yearFilter} ]</p>
+                    </div>
+                    <hr style="border: 1px solid #cbd5e1; margin-bottom: 20px;">
+                    
+                    <h3 style="font-size: 15px; font-weight: 700; color: #1e293b;">📊 أولاً: خلاصة الحركات الصندوقية</h3>
+                    <table style="width: 100%; border-collapse: collapse; margin-bottom: 25px; font-size: 13px; text-align: center;">
+                        <thead>
+                            <tr style="background: #f1f5f9; border: 1px solid #cbd5e1;">
+                                <th style="padding: 10px; border: 1px solid #cbd5e1;">البيان المالي الكلي</th>
+                                <th style="padding: 10px; border: 1px solid #cbd5e1;">المبلغ الإجمالي بالدينار العراقي</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td style="padding: 10px; border: 1px solid #cbd5e1; text-align:right;">📥 إجمالي إيرادات المقبوضات (أقساط الطلاب المستلمة)</td><td style="padding: 10px; border: 1px solid #cbd5e1; font-weight:bold; color:green;">${totalIn.toLocaleString()} د.ع</td></tr>
+                            <tr><td style="padding: 10px; border: 1px solid #cbd5e1; text-align:right;">💸 إجمالي المصاريف التشغيلية العامة</td><td style="padding: 10px; border: 1px solid #cbd5e1; font-weight:bold; color:orange;">${totalExpenses.toLocaleString()} د.ع</td></tr>
+                            <tr><td style="padding: 10px; border: 1px solid #cbd5e1; text-align:right;">👨‍🏫 مستحقات الأستاذة والمدرسين المصروفة نقداً</td><td style="padding: 10px; border: 1px solid #cbd5e1; font-weight:bold; color:purple;">${totalTeacherPaid.toLocaleString()} د.ع</td></tr>
+                            <tr style="background: #f0fdf4;"><td style="padding: 10px; border: 1px solid #cbd5e1; text-align:right; font-weight:900; color:#166534;">💰 صافي الأرباح الصافية الحقيقية للمنصة</td><td style="padding: 10px; border: 1px solid #cbd5e1; font-weight:900; font-size:16px; color:#166534;">${netProfit.toLocaleString()} د.ع</td></tr>
+                            <tr style="background: #fff5f5;"><td style="padding: 10px; border: 1px solid #cbd5e1; text-align:right;">⏳ ديون وأقساط متبقية بذمة الطلاب بالخارج</td><td style="padding: 10px; border: 1px solid #cbd5e1; font-weight:bold; color:#991b1b;">${totalDebt.toLocaleString()} د.ع</td></tr>
+                        </tbody>
+                    </table>
+
+                    <div style="margin-top: 50px; border-top: 1px dashed #cbd5e1; padding-top: 20px; font-size: 11px; text-align: center; color: #64748b;">
+                        <p>تم استخراج وتوليد وتدقيق هذا التقرير تلقائياً بواسطة المنظومة الذكية للمنصة لعام ٢٠٢٦ م.</p>
                     </div>
                 </div>
             `;
@@ -1545,7 +1603,7 @@
                         `;
                     }).join('');
                 } else {
-                    finTeachersList.innerHTML = `<p class="text-slate-400 italic text-center py-2">لا يوجد مدرسين مسجلين لاحتساب نسبهم.</p>`;
+                    finTeachersList.innerHTML = `<p class="text-slate-400 italic text-center py-2 col-span-full">لا يوجد مدرسين مسجلين لاحتساب نسبهم.</p>`;
                 }
             }
         }
@@ -1580,8 +1638,9 @@
                                 <div><p class="text-slate-400">المتبقي</p><p class="text-rose-600">${remainingDebt.toLocaleString()}</p></div>
                             </div>
 
-                            <div class="flex gap-1.5 pt-1">
-                                <button onclick="printStudentCard(${s.id})" class="bg-sky-600 text-white text-[9px] font-black px-3 py-1.5 rounded-lg shadow-sm">📇 بطاقة الذكية</button>
+                            <div class="flex flex-wrap gap-1 pt-1">
+                                <button onclick="actionCheckInAttendance(${s.id})" class="bg-rose-600 text-white text-[9px] font-black px-3 py-1.5 rounded-lg shadow-sm active:scale-95 transition-all">📲 تسجيل حضور</button>
+                                <button onclick="printStudentCard(${s.id})" class="bg-sky-600 text-white text-[9px] font-black px-3 py-1.5 rounded-lg shadow-sm">📇 بطاقة ذكية</button>
                                 <button onclick="openPaymentModal(${s.id})" class="bg-emerald-600 text-white text-[9px] font-black px-3 py-1.5 rounded-lg shadow-sm">💵 قبض قسط</button>
                                 <button onclick="openEditStudent(${s.id})" class="bg-amber-500 text-white text-[9px] font-black px-2.5 py-1.5 rounded-lg shadow-sm">✏️ تعديل</button>
                                 <button onclick="actionDeleteStudent(${s.id})" class="bg-rose-50 text-rose-600 text-[9px] font-black px-2 py-1.5 rounded-lg hover:bg-rose-100">🗑</button>
@@ -1590,7 +1649,7 @@
                     `;
                 }).join('');
             } else {
-                listContainer.innerHTML = `<p class="text-slate-400 text-xs italic text-center py-4">لا يوجد طلاب مسجلين يطابقون البحث حالياً.</p>`;
+                listContainer.innerHTML = `<p class="text-slate-400 text-xs italic text-center py-4 col-span-full">لا يوجد طلاب مسجلين يطابقون البحث حالياً.</p>`;
             }
         }
 
@@ -1610,6 +1669,21 @@
             document.getElementById('stat-teachers').innerText = db.teachers.length;
             document.getElementById('stat-students').innerText = db.students.length;
             document.getElementById('stat-courses').innerText = (db.courses || []).length;
+
+            const admCSelectT = document.getElementById('adm-c-select-t');
+            if(admCSelectT) admCSelectT.innerHTML = db.teachers.map(t => `<option value="${t.id}">${t.name} (${t.sub})</option>`).join('');
+
+            const admCoTeacher = document.getElementById('adm-co-teacher');
+            if(admCoTeacher) admCoTeacher.innerHTML = db.teachers.map(t => `<option value="${t.name}">${t.name}</option>`).join('');
+
+            const admFTeacherSelect = document.getElementById('adm-f-teacher-select');
+            if(admFTeacherSelect) {
+                admFTeacherSelect.innerHTML = db.teachers.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
+                updateTeacherFinCourses();
+            }
+
+            const admHwCourse = document.getElementById('adm-hw-course');
+            if(admHwCourse) admHwCourse.innerHTML = (db.courses || []).map(c => `<option value="${c.title}">${c.title}</option>`).join('');
 
             const subContainer = document.getElementById('subjects-container');
             if(subContainer) {
@@ -1634,7 +1708,6 @@
             const courseViewContainer = document.getElementById('courses-list-container');
             if(courseViewContainer) {
                 let displayCourses = db.courses || [];
-
                 if(userRole === 'student' && studentCode) {
                     const currentStudent = db.students.find(s => s.code === studentCode);
                     if(currentStudent && currentStudent.type === 'دورات') {
@@ -1660,11 +1733,10 @@
                         </div>
                     `).join('');
                 } else {
-                    courseViewContainer.innerHTML = `<p class="text-slate-400 text-xs italic text-center py-8">لا توجد دورات مضافة حالياً في جدول المنصة.</p>`;
+                    courseViewContainer.innerHTML = `<p class="text-slate-400 text-xs italic text-center py-8 col-span-full">لا توجد دورات مضافة حالياً في جدول المنصة.</p>`;
                 }
             }
 
-            // تحديث واجهة الواجبات المخصصة للطلاب حسب دوراتهم النشطة
             const homeworksContainer = document.getElementById('student-homeworks-container');
             if(homeworksContainer) {
                 let displayHws = db.homeworks || [];
@@ -1682,15 +1754,17 @@
                             downloadBtn = `<button onclick="downloadHwPdf('${h.id}')" class="bg-purple-50 text-purple-600 border border-purple-200 text-[9px] font-black px-2.5 py-1 rounded-xl shadow-xs shrink-0">📁 تحميل ملف الواجب (PDF)</button>`;
                         }
                         return `
-                            <div class="bg-white border border-slate-100 p-4 rounded-2xl shadow-2xs space-y-2 relative">
-                                <div class="flex justify-between items-start gap-2">
-                                    <div>
-                                        <span class="bg-purple-100 text-purple-700 text-[8px] px-2 py-0.5 rounded-full font-black inline-block mb-1">${h.courseName}</span>
-                                        <h4 class="text-xs font-black text-slate-800">📌 موضوع الواجب: ${h.title}</h4>
+                            <div class="bg-white border border-slate-100 p-4 rounded-[2rem] shadow-xs flex flex-col justify-between space-y-3">
+                                <div>
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <span class="bg-purple-100 text-purple-700 text-[8px] px-2 py-0.5 rounded-md font-black inline-block mb-1">${h.courseName}</span>
+                                            <h4 class="font-black text-xs text-slate-800">${h.title}</h4>
+                                        </div>
+                                        <span class="text-[9px] text-slate-400 font-bold">${h.date}</span>
                                     </div>
-                                    <span class="text-[8px] font-bold text-slate-400 shrink-0">${h.date}</span>
+                                    <p class="text-[10px] text-slate-500 font-bold mt-1 leading-relaxed">${h.desc || 'لا توجد ملاحظات إضافية.'}</p>
                                 </div>
-                                <p class="text-[10px] font-bold text-slate-600 leading-relaxed text-justify bg-slate-50 p-2.5 rounded-xl">${h.desc || 'لا توجد ملاحظات إضافية مكتوبة.'}</p>
                                 <div class="flex justify-end pt-1">
                                     ${downloadBtn}
                                 </div>
@@ -1698,73 +1772,38 @@
                         `;
                     }).join('');
                 } else {
-                    homeworksContainer.innerHTML = `<p class="text-slate-400 text-xs italic text-center py-4">لا توجد واجبات معلنة حالياً لدوراتك المتاحة.</p>`;
+                    homeworksContainer.innerHTML = `<p class="text-slate-400 text-xs italic text-center py-4 col-span-full">لا توجد واجبات معلنة حالياً لدوراتك.</p>`;
                 }
             }
 
-            const tSelect1 = document.getElementById('adm-c-select-t');
-            const tSelect2 = document.getElementById('adm-co-teacher');
-            const tSelect3 = document.getElementById('adm-f-teacher-select');
-            
-            if(tSelect1) tSelect1.innerHTML = db.teachers.map(t => `<option value="${t.id}">${t.name} (${t.sub})</option>`).join('');
-            if(tSelect2) tSelect2.innerHTML = db.teachers.map(t => `<option value="${t.name}">${t.name} (${t.sub})</option>`).join('');
-            if(tSelect3) tSelect3.innerHTML = db.teachers.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
-
-            const tSubSelect = document.getElementById('adm-t-sub');
-            if(tSubSelect) tSubSelect.innerHTML = db.subjects.map(s => `<option value="${s}">${s}</option>`).join('');
-
-            // تحديث خيارات سلكت اختيار الدورة بقسم إضافة الواجب الجديد بالإدارة
-            const hwCourseSelect = document.getElementById('adm-hw-course');
-            if(hwCourseSelect) {
-                if(db.courses && db.courses.length > 0) {
-                    hwCourseSelect.innerHTML = db.courses.map(c => `<option value="${c.title}">${c.title} (${c.teacher})</option>`).join('');
-                } else {
-                    hwCourseSelect.innerHTML = `<option value="">لا توجد دورات مسجلة لنشر واجب لها</option>`;
-                }
-            }
-
-            const logsContainer = document.getElementById('admin-attendance-logs');
-            if(logsContainer) {
-                if(db.attendanceLogs && db.attendanceLogs.length > 0) {
-                    logsContainer.innerHTML = db.attendanceLogs.map(log => `
-                        <div class="p-2 bg-rose-50/50 border border-rose-100 rounded-xl text-rose-700 flex justify-between items-center">
-                            <span>📲 تم إرسال إشعار حضور لولي أمر الطالب (<b>${log.studentName}</b>)</span>
-                            <span class="text-[9px] font-bold opacity-70">${log.time}</span>
-                        </div>
-                    `).join('');
-                } else {
-                    logsContainer.innerHTML = `<p class="text-slate-400 italic text-center py-2">لا توجد تبليغات حضور بعد</p>`;
-                }
-            }
-
-            populateStudentCourseDropdown();
-            updateTeacherFinCourses();
             refreshStudentsList();
             refreshFinancialsView();
         }
 
-        function openSubjectModal(sub) {
-            const modal = document.getElementById('sub-modal');
-            document.getElementById('modal-title').innerText = `مدرسين مادة ${sub}`;
-            const teachers = db.teachers.filter(t => t.sub === sub);
-            const body = document.getElementById('modal-body');
-            
-            if(teachers.length > 0) {
-                body.innerHTML = teachers.map(t => `
-                    <div onclick="openTeacherProfile(${t.id})" class="flex items-center justify-between p-4 bg-slate-50 border border-slate-100 rounded-2xl cursor-pointer hover:bg-slate-100 transition-all">
-                        <div class="flex items-center gap-3">
-                            <img src="${t.img}" class="w-12 h-12 rounded-xl object-cover bg-white border">
+        // إكمال الدالة المفقودة لعرض المدرسين حسب المادة وإدارة ملفاتهم الفيدوية والـ PDF للطلاب
+        function openSubjectModal(subject) {
+            document.getElementById('modal-title').innerText = `👨‍🏫 مدرسين مادة ${subject}`;
+            const modalBody = document.getElementById('modal-body');
+            const filteredTeachers = db.teachers.filter(t => t.sub === subject);
+
+            if (filteredTeachers.length > 0) {
+                modalBody.innerHTML = filteredTeachers.map(t => `
+                    <div class="flex items-center justify-between p-3 bg-slate-50 border border-slate-200/60 rounded-2xl shadow-xs">
+                        <div onclick="closeModal(); openTeacherProfile(${t.id})" class="flex items-center gap-3 flex-1 cursor-pointer">
+                            <img src="${t.img}" class="w-12 h-12 rounded-xl object-cover bg-white border border-slate-200 shadow-xs">
                             <div>
-                                <h4 class="font-black text-xs text-slate-800">${t.name}</h4>
-                                <p class="text-[9px] text-slate-400 font-bold">اضغط لاستعراض فصول المحاضرات والملامز</p>
+                                <h4 class="font-black text-xs text-slate-800 hover:text-sky-600 transition-colors">${t.name}</h4>
+                                <p class="text-[9px] text-slate-400 font-bold">اضغط لاستعراض المحاضرات والملامز 📚</p>
                             </div>
                         </div>
-                        <span class="text-xs">◀</span>
+                        <button onclick="actionDeleteTeacher(${t.id})" class="bg-rose-50 text-rose-600 p-2 rounded-xl text-xs font-bold hover:bg-rose-100 transition-colors" title="حذف المدرس">🗑</button>
                     </div>
                 `).join('');
             } else {
-                body.innerHTML = `<p class="text-slate-400 text-xs italic text-center py-4">لا يوجد مدرسين مضافين لهذه المادة بعد.</p>`;
+                modalBody.innerHTML = `<p class="text-slate-400 text-xs italic text-center py-6">لا يوجد مدرسين مضافين لهذه المادة حالياً.</p>`;
             }
+
+            const modal = document.getElementById('sub-modal');
             modal.style.display = 'flex';
             setTimeout(() => modal.classList.add('modal-active'), 10);
         }
@@ -1773,10 +1812,18 @@
             document.getElementById('sub-modal').style.display = 'none';
         }
 
+        function actionDeleteTeacher(id) {
+            if (confirm("هل أنت متأكد من حذف هذا المدرس نهائياً؟ سيتم حذف بيانات فصوله أيضاً.")) {
+                db.teachers = db.teachers.filter(t => t.id != id);
+                closeModal();
+                refreshUI();
+                alert("🗑 تم حذف المدرس بنجاح.");
+            }
+        }
+
         function openTeacherProfile(id) {
-            closeModal();
             const t = db.teachers.find(teacher => teacher.id == id);
-            if(!t) return;
+            if (!t) return;
 
             document.getElementById('tp-avatar').src = t.img;
             document.getElementById('tp-name').innerText = t.name;
@@ -1788,33 +1835,33 @@
             if (t.gradeData && Object.keys(t.gradeData).length > 0) {
                 for (const grade in t.gradeData) {
                     let gradeHtml = `
-                        <div class="bg-slate-50 p-4 rounded-[2rem] border border-slate-200/60 space-y-3">
-                            <h3 class="font-black text-xs text-indigo-700 bg-indigo-50 px-3 py-1.5 rounded-xl inline-block">📊 الصف الدراسي: ${grade}</h3>
+                        <div class="space-y-3 bg-slate-50/60 p-4 rounded-3xl border border-slate-200/60">
+                            <h3 class="text-xs font-black text-sky-700 bg-sky-50 px-3 py-1 rounded-full inline-block">📋 صف: ${grade}</h3>
                     `;
 
                     for (const chapter in t.gradeData[grade]) {
-                        const chapterData = t.gradeData[grade][chapter];
+                        const chapData = t.gradeData[grade][chapter];
                         let pdfBtn = "";
-                        if (chapterData.pdf) {
-                            pdfBtn = `<button onclick="downloadPdf('${t.name}', '${grade}', '${chapter}')" class="bg-emerald-50 text-emerald-600 border border-emerald-200 text-[9px] font-black px-3 py-1 rounded-xl shadow-sm">📁 تحميل ملزمة الفصل (PDF)</button>`;
+                        if (chapData.pdf) {
+                            pdfBtn = `<button onclick="downloadTeacherPdf(${t.id}, '${grade}', '${chapter}')" class="bg-indigo-50 text-indigo-600 text-[9px] font-black px-2.5 py-1 rounded-xl border border-indigo-100">📁 تحميل الملزمة (PDF)</button>`;
                         }
 
                         let lecturesHtml = "";
-                        if (chapterData.lectures && chapterData.lectures.length > 0) {
-                            lecturesHtml = chapterData.lectures.map(l => `
-                                <div class="flex justify-between items-center bg-white p-3 rounded-xl border border-slate-100 shadow-2xs">
-                                    <span class="text-xs font-bold text-slate-700">🎬 ${l.num}</span>
-                                    <button onclick="watchLecture('${l.video}')" class="bg-sky-600 text-white text-[9px] font-black px-3 py-1.5 rounded-lg shadow-sm">▶ مشاهدة الفيديو</button>
+                        if (chapData.lectures && chapData.lectures.length > 0) {
+                            lecturesHtml = chapData.lectures.map(l => `
+                                <div class="flex justify-between items-center p-2.5 bg-white rounded-xl border border-slate-100 text-[10px]">
+                                    <span class="font-bold text-slate-700">▶ ${l.num}</span>
+                                    <a href="${l.video}" target="_blank" class="text-sky-600 font-black hover:underline">📺 مشاهدة الفيديو على YouTube</a>
                                 </div>
                             `).join('');
                         } else {
-                            lecturesHtml = `<p class="text-slate-400 text-[10px] italic mr-2">لا توجد محاضرات منشورة بعد</p>`;
+                            lecturesHtml = `<p class="text-slate-400 italic text-[10px] text-center">لا توجد محاضرات مرفوعة للفصل حالياً.</p>`;
                         }
 
                         gradeHtml += `
-                            <div class="bg-white p-3 rounded-2xl border border-slate-100 space-y-2.5">
+                            <div class="bg-white/80 p-4 rounded-2xl border border-slate-100 space-y-2.5 shadow-2xs">
                                 <div class="flex justify-between items-center">
-                                    <h4 class="font-black text-xs text-slate-800">📌 ${chapter}</h4>
+                                    <h4 class="font-black text-xs text-slate-800">📖 ${chapter}</h4>
                                     ${pdfBtn}
                                 </div>
                                 <div class="space-y-1.5">${lecturesHtml}</div>
@@ -1826,7 +1873,7 @@
                     chaptersContainer.innerHTML += gradeHtml;
                 }
             } else {
-                chaptersContainer.innerHTML = `<p class="text-slate-400 text-xs italic text-center py-8">الأستاذ لم ينشر فصول أو محاضرات بعد.</p>`;
+                chaptersContainer.innerHTML = `<p class="text-slate-400 text-xs italic text-center py-12">لم يقم الأستاذ بنشر أو مشاركة أي فصول دراسية أو محاضرات حتى الآن.</p>`;
             }
 
             document.getElementById('teacher-profile-view').classList.remove('hidden');
@@ -1836,78 +1883,37 @@
             document.getElementById('teacher-profile-view').classList.add('hidden');
         }
 
-        function watchLecture(url) {
-            if(!url) return;
-            window.open(url, '_blank');
-        }
-
-        function downloadPdf(teacherName, grade, chapter) {
-            const teacher = db.teachers.find(t => t.name === teacherName);
-            if(teacher && teacher.gradeData && teacher.gradeData[grade] && teacher.gradeData[grade][chapter] && teacher.gradeData[grade][chapter].pdf) {
-                const base64Data = teacher.gradeData[grade][chapter].pdf;
+        function downloadTeacherPdf(teacherId, grade, chapter) {
+            const t = db.teachers.find(teacher => teacher.id == teacherId);
+            if (t && t.gradeData && t.gradeData[grade] && t.gradeData[grade][chapter] && t.gradeData[grade][chapter].pdf) {
                 const link = document.createElement('a');
-                link.href = base64Data;
-                link.download = `ملزمة_${teacherName}_${grade}_${chapter}.pdf`;
+                link.href = t.gradeData[grade][chapter].pdf;
+                link.download = `ملزمة_${t.name}_${grade}_${chapter}.pdf`;
                 document.body.appendChild(link);
                 link.click();
                 document.body.removeChild(link);
             } else {
-                alert("الملف غير متوفر حالياً.");
+                alert("الملف غير متوفر.");
             }
         }
 
-        function showSection(secId) {
+        function showSection(sect) {
             document.getElementById('home-view').classList.add('hidden');
             document.getElementById('courses-view').classList.add('hidden');
             document.getElementById('ai-view').classList.add('hidden');
             document.getElementById('admin-view').classList.add('hidden');
 
-            document.getElementById(secId + '-view').classList.remove('hidden');
+            document.getElementById('nav-home').className = "flex flex-col items-center gap-0.5 text-slate-300 transition-all";
+            document.getElementById('nav-courses').className = "flex flex-col items-center gap-0.5 text-slate-300 transition-all";
+            document.getElementById('nav-ai').className = "flex flex-col items-center gap-0.5 text-slate-300 transition-all";
+            document.getElementById('nav-admin').className = "flex flex-col items-center gap-0.5 text-slate-300 transition-all";
 
-            const navs = ['home', 'courses', 'ai', 'admin'];
-            navs.forEach(n => {
-                const btn = document.getElementById('nav-' + n);
-                if (btn) {
-                    btn.classList.remove('text-sky-600');
-                    btn.classList.add('text-slate-300');
-                    const icon = btn.querySelector('span:first-child');
-                    if (icon) icon.classList.add('opacity-50');
-                }
-            });
+            const view = document.getElementById(sect + '-view');
+            if (view) view.classList.remove('hidden');
 
-            const activeBtn = document.getElementById('nav-' + secId);
-            if (activeBtn) {
-                activeBtn.classList.remove('text-slate-300');
-                activeBtn.classList.add('text-sky-600');
-                const activeIcon = activeBtn.querySelector('span:first-child');
-                if (activeIcon) activeIcon.classList.remove('opacity-50');
-            }
+            const btn = document.getElementById('nav-' + sect);
+            if (btn) btn.className = "flex flex-col items-center gap-0.5 text-sky-600 transition-all";
         }
-
-        // تحضير المنصة والتحقق التلقائي عند التحميل الكامل للنافذة
-        window.onload = function() {
-            initSlider();
-            refreshUI();
-            
-            const savedRole = sessionStorage.getItem('CURRENT_USER_ROLE');
-            if(savedRole) {
-                document.getElementById('auth-gate-view').classList.add('hidden');
-                if(savedRole === 'student') {
-                    document.getElementById('nav-admin').classList.add('hidden');
-                    const studentCode = sessionStorage.getItem('STUDENT_USER_CODE');
-                    const currentStudent = db.students.find(s => s.code === studentCode);
-                    if(currentStudent) document.getElementById('sb-student-name').innerText = currentStudent.name;
-                } else if(savedRole === 'admin') {
-                    document.getElementById('sb-student-name').innerText = "المدير العام للنظام";
-                } else if(savedRole === 'teacher') {
-                    const teacherId = sessionStorage.getItem('TEACHER_USER_ID');
-                    document.getElementById('tp-close-btn').classList.add('hidden');
-                    document.getElementById('tp-logout-btn').classList.remove('hidden');
-                    openTeacherProfile(teacherId);
-                }
-                showSection('home');
-            }
-        };
     </script>
 </body>
 </html>
